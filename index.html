@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mama Delight</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Style -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- AlpineJS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js">
+        
+    </script>
+   
+    <!-- App -->
+    <script src="src/app.js"></script>
+
+</head>
+<body>
+    <!-- Navbar start -->
+    <nav class="navbar">
+        <a href="#" class="navbar-logo">Mama Delight</a>
+
+        <div class="navbar-nav">
+            <a href="#home">Home</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Kontak</a>
+        </div>
+
+        <div class="navbar-extra">
+            <a href="#" id="search-button"><i data-feather="search"></i></a>
+            <a href="#" id="shopping-cart-button"><i data-feather="shopping-bag"></i></a>
+            <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
+        </div>
+
+        <!-- Search form start -->
+         <div class="search-form">
+            <input type="search" id="search-box" placeholder="cari disini...">
+            <label for="search-box"><i data-feather="search"></i></label>
+         </div>
+        <!-- Search form end -->
+
+        <!-- Shopping cart start -->
+         <div class="shopping-cart">
+            <div class="cart-item">
+                <img src="img/pudding.jpg" alt="Vanilla Dream Pudding">
+                <div class="item-detail">
+                    <h3>Vanilla Dream Pudding</h3>
+                    <div class="item-price">IDR 25.000</div>
+                </div>
+                <i data-feather="trash-2" class="remove-item"></i>
+            </div>
+            <div class="cart-item">
+                <img src="img/cake_satu.jpg" alt="Choco Bliss Cake">
+                <div class="item-detail">
+                    <h3>Vanilla Dream Pudding</h3>
+                    <div class="item-price">IDR 50.000</div>
+                </div>
+                <i data-feather="trash-2" class="remove-item"></i>
+            </div>
+            <div class="cart-item">
+                <img src="img/roti_bulat.jpg" alt="Parisian Delight Croissant">
+                <div class="item-detail">
+                    <h3>Vanilla Dream Pudding</h3>
+                    <div class="item-price">IDR 28.000</div>
+                </div>
+                <i data-feather="trash-2" class="remove-item"></i>
+            </div>
+         </div>
+        <!-- Shopping cart end -->
+    </nav>
+    <!-- Navbar end -->
+
+    <!-- hero start -->
+     <section class="hero" id="home">
+        <main class="content">
+            <h1>Delight in every bite</h1>
+            <p>HAMPERS | MILK PUDDING | CAKE | BREAD</p>
+            <a href="#" class="cta">Beli</a>
+        </main>
+     </section>
+    <!-- hero end -->
+
+    <!-- about start-->
+<section id="about" class="about">
+    <h1>Tentang Kami</h1>
+    <div class="row">
+        <div class="about-img">
+            <img src="img/about.jpg" alt="Tentang Kami">
+        </div>
+        <div class="content">
+            <h3>Mengapa Mama Delight Istimewa?</h3>
+            <p>Di Mama Delight, kami percaya setiap hidangan harus menghadirkan rasa yang berkesan. Semua produk kami, mulai dari milk pudding, cake, hingga bread, dibuat dari bahan pilihan dan diproses segar setiap hari.</p>
+            <p>Kami menjaga rasa, kualitas, dan tampilan agar cocok untuk dinikmati sendiri, dibagikan bersama orang tersayang, maupun dijadikan hampers untuk momen spesial.</p>
+        </div>
+    </div>
+</section>
+    <!-- about end-->
+    
+    <!-- Menu start -->
+<section id="menu" class="menu">
+    <h1>Menu</h1>
+    <p>Milk pudding, cake, dan bread istimewa dengan rasa manis lembut untuk setiap momen berkesan.</p>
+
+    <div class="row">
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/pudding.jpg" alt="Vanilla Dream Pudding" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3 class="menu-card-title">Vanilla Dream Pudding</h3>
+                <p class="menu-card-price">IDR 25.000</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/cake_satu.jpg" alt="Choco Bliss Cake" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3 class="menu-card-title">Choco Bliss Cake</h3>
+                <p class="menu-card-price">IDR 50.000</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/roti_bulat.jpg" alt="Parisian Delight Croissant" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3 class="menu-card-title">Parisian Delight Croissant</h3>
+                <p class="menu-card-price">IDR 28.000</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/kueh.jpg" alt="Choco Melt Delight" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3 class="menu-card-title">Choco Melt Delight</h3>
+                <p class="menu-card-price">IDR 18.000</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/kueh_ultah.jpg" alt="Berry & Cream Dream" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3  class="menu-card-title">Berry & Cream Dream</h3>
+                <p class="menu-card-price">IDR 120.000</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/puddingblueberry.jpg" alt="Frosted Berry Pudding" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3 class="menu-card-title">Frosted Berry Pudding</h3>
+                <p class="menu-card-price">IDR 32.000</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/pizza.jpg" alt="Tropical Delight Pizza" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3 class="menu-card-title">Tropical Delight Pizza</h3>
+                <p class="menu-card-price">IDR 230.000</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/cake_yellow.jpg" alt="Lemon Bliss Cake" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3 class="menu-card-title">Lemon Bliss Cake</h3>
+                <p class="menu-card-price">IDR 300.000</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="product-icons">
+                <a href="#"><i data-feather="shopping-bag"></i></a>
+            </div>
+            <div class="product-image">
+                <img src="img/pudding_lagi.jpeg" alt="White Bliss Pudding" class="menu-card-img">
+            </div>
+            <div class="product-content">
+                <h3 class="menu-card-title">White Bliss Puddinge</h3>
+                <p class="menu-card-price">IDR 30.000</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Menu end -->
+    
+    <!-- Contact section start -->
+<section id="contact" class="contact">
+    <h2>Kontak</h2>
+    <p>Kirim pesan atau hubungi kami untuk pertanyaan, pesanan, atau sekadar menyapa.</p>
+
+    <div class="row">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4261871848657!2d106.65605997377979!3d-6.207380960802249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f96c003a7d73%3A0x52c8048b485d6b72!2sJl.%20HR.%20Rasuna%20Said%20No.8%2C%20RT.004%2FRW.003%2C%20Pakojan%2C%20Kec.%20Pinang%2C%20Kota%20Tangerang%2C%20Banten%2015142!5e0!3m2!1sid!2sid!4v1755186519848!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="map"></iframe>
+        <form action="">
+            <div class="input-group">
+                <i data-feather="user"></i>
+                <input type="text" placeholder="nama">
+            </div>
+            <div class="input-group">
+                <i data-feather="mail"></i>
+                <input type="text" placeholder="email">
+            </div>
+            <div class="input-group">
+                <i data-feather="message-square"></i>
+                <input type="text" placeholder="ketik pesanmu disini">   
+            </div>
+            <button type="submit"
+                class="btn">kirim</button>
+        </form>
+    </div>
+</section>
+    <!-- Contact section end -->
+     
+    <!-- Footer start -->
+     <footer>
+        <div class="socials">
+            <a href="#"><i
+            data-feather="instagram"></i></a>
+            <a href="#"><i
+            data-feather="twitter"></i></a>
+            <a href="#"><i
+            data-feather="facebook"></i></a>
+        </div>
+
+        <div class="links">
+            <a href="#home">Home</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Kontak</a>
+        </div>
+
+        <div class="credit">
+            <p>Created by Nisrina Nur Fatimah</a>. | &copy; 2025.</p>
+        </div>
+     </footer>
+    <!-- Footer end -->
+    
+    <!-- Feather Icons -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- My Javascript -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
