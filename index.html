@@ -109,118 +109,24 @@
     <!-- about end-->
     
     <!-- Menu start -->
-<section id="menu" class="menu">
+<section class="menu" id="menu" class="menu" x-data="menu">
     <h1>Menu</h1>
     <p>Milk pudding, cake, dan bread istimewa dengan rasa manis lembut untuk setiap momen berkesan.</p>
 
     <div class="row">
+        <template x-for="(item, index) in items" x key="index">
         <div class="menu-card">
             <div class="product-icons">
                 <a href="#"><i data-feather="shopping-bag"></i></a>
             </div>
             <div class="product-image">
-                <img src="img/pudding.jpg" alt="Vanilla Dream Pudding" class="menu-card-img">
+                 <img :src="'img/' + item.img" :alt="item.name">
             </div>
             <div class="product-content">
-                <h3 class="menu-card-title">Vanilla Dream Pudding</h3>
-                <p class="menu-card-price">IDR 25.000</p>
+                <h3 x-text="item.name"></h3>
+                <div class="menu-card-price"x-text="item.price"></div>
             </div>
-        </div>
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                <img src="img/cake_satu.jpg" alt="Choco Bliss Cake" class="menu-card-img">
-            </div>
-            <div class="product-content">
-                <h3 class="menu-card-title">Choco Bliss Cake</h3>
-                <p class="menu-card-price">IDR 50.000</p>
-            </div>
-        </div>
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                <img src="img/roti_bulat.jpg" alt="Parisian Delight Croissant" class="menu-card-img">
-            </div>
-            <div class="product-content">
-                <h3 class="menu-card-title">Parisian Delight Croissant</h3>
-                <p class="menu-card-price">IDR 28.000</p>
-            </div>
-        </div>
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                <img src="img/kueh.jpg" alt="Choco Melt Delight" class="menu-card-img">
-            </div>
-            <div class="product-content">
-                <h3 class="menu-card-title">Choco Melt Delight</h3>
-                <p class="menu-card-price">IDR 18.000</p>
-            </div>
-        </div>
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                <img src="img/kueh_ultah.jpg" alt="Berry & Cream Dream" class="menu-card-img">
-            </div>
-            <div class="product-content">
-                <h3  class="menu-card-title">Berry & Cream Dream</h3>
-                <p class="menu-card-price">IDR 120.000</p>
-            </div>
-        </div>
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                <img src="img/puddingblueberry.jpg" alt="Frosted Berry Pudding" class="menu-card-img">
-            </div>
-            <div class="product-content">
-                <h3 class="menu-card-title">Frosted Berry Pudding</h3>
-                <p class="menu-card-price">IDR 32.000</p>
-            </div>
-        </div>
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                <img src="img/pizza.jpg" alt="Tropical Delight Pizza" class="menu-card-img">
-            </div>
-            <div class="product-content">
-                <h3 class="menu-card-title">Tropical Delight Pizza</h3>
-                <p class="menu-card-price">IDR 230.000</p>
-            </div>
-        </div>
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                <img src="img/cake_yellow.jpg" alt="Lemon Bliss Cake" class="menu-card-img">
-            </div>
-            <div class="product-content">
-                <h3 class="menu-card-title">Lemon Bliss Cake</h3>
-                <p class="menu-card-price">IDR 300.000</p>
-            </div>
-        </div>
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                <img src="img/pudding_lagi.jpeg" alt="White Bliss Pudding" class="menu-card-img">
-            </div>
-            <div class="product-content">
-                <h3 class="menu-card-title">White Bliss Puddinge</h3>
-                <p class="menu-card-price">IDR 30.000</p>
-            </div>
+        </template>
         </div>
     </div>
 </section>
