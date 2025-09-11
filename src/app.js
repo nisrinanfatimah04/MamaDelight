@@ -12,4 +12,71 @@ document.addEventListener('alpine:init', () => {
             { id: 9, name: 'White Bliss Pudding', img: 'pudding_lagi.jpeg', price: 30000 },
         ]
     }));
+
+    Alpine.store('cart', {
+        items: [],
+        total: 0,
+        quantity: 0,
+        add(newItem) {
+            //cek barang yg sama di cart
+            const cartItem = this.items.find((item) => item.id === newItem.id);
+
+            //jika cart masih kosong
+            if (!cartItem) {
+                this.items.push({ ...newItem, quantity: 1, total: newItem.price});
+                this.quantity++;
+                this.total += newItem.price;
+            } else {
+                //jika barang ada, apakah beda atau sama di cart
+                this.items = this.items.map((item) => {
+                    //jika barang beda
+                    if (item.id !== newItem.id) {
+                        return item;
+                    } else {
+                        //jika barang sudah ada, tambah quantity dan totalnya
+                        item.quantity++;
+                        item.total = item.price * item.quantity;
+                        this.quantity++;
+                        this.total += item.price;
+                        return item;
+                    }
+                });
+            }
+        },
+        remove(id) {
+            //ambil item untuk diremove
+            const cartItem = this.items.find((item) => item.id === id);
+
+            //jika item lebih dari 1
+            if(cartItem.quantity > 1) {
+                //cari satu persatu
+                this.items = this.items.map((item) => {
+                    //jika tidak diklik skip aja
+                    if (item.id !== id) {
+                        return item;
+                    } else {
+                        item.quantity--;
+                        item.total = item.price *  item.quantity;
+                        this.quantity--;
+                        this.total -= item.price;
+                        return item;
+                    }
+                })
+            } else if (cartItem.quantity === 1) {
+                //jika barang sisa 1 
+                this.items = this.items.filter((item) => item.id !== id);
+                this.quantity--;
+                this.total -= cartItem.price;
+            }
+        }
+    });    
 });
+
+//Ubah ke rupiah
+const rupiah = (number) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+    }).format(number);
+};

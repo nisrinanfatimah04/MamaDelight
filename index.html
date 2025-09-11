@@ -28,7 +28,7 @@
 </head>
 <body>
     <!-- Navbar start -->
-    <nav class="navbar">
+    <nav class="navbar" x-data>
         <a href="#" class="navbar-logo">Mama Delight</a>
 
         <div class="navbar-nav">
@@ -40,7 +40,10 @@
 
         <div class="navbar-extra">
             <a href="#" id="search-button"><i data-feather="search"></i></a>
-            <a href="#" id="shopping-cart-button"><i data-feather="shopping-bag"></i></a>
+            <a href="#" id="shopping-cart-button">
+                <i data-feather="shopping-bag"></i>
+                <span class="quantity-badge" x-show="$store.cart.quantity" x-text=$store.cart.quantity></span>
+            </a>
             <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
         </div>
 
@@ -53,29 +56,46 @@
 
         <!-- Shopping cart start -->
          <div class="shopping-cart">
+            <template x-for="(item, index) in $store.cart.items" x-keys="index">
             <div class="cart-item">
-                <img src="img/pudding.jpg" alt="Vanilla Dream Pudding">
+                <img :src="'img/' + item.img" :alt="item.name">
                 <div class="item-detail">
-                    <h3>Vanilla Dream Pudding</h3>
-                    <div class="item-price">IDR 25.000</div>
+                    <h3 x-text="item.name"></h3>
+                    <div class="item-price">
+                        <span x-text="rupiah(item.price)"></span> &times;
+                        <button id="remove" @click="$store.cart.remove(item.id)">&minus;</button>
+                        <span x-text="item.quantity"></span>
+                        <button id="add" @click="$store.cart.add(item)">&plus;</button> &equals;
+                        <span x-text="rupiah(item.total)"></span>
+                    </div>
                 </div>
-                <i data-feather="trash-2" class="remove-item"></i>
             </div>
-            <div class="cart-item">
-                <img src="img/cake_satu.jpg" alt="Choco Bliss Cake">
-                <div class="item-detail">
-                    <h3>Vanilla Dream Pudding</h3>
-                    <div class="item-price">IDR 50.000</div>
-                </div>
-                <i data-feather="trash-2" class="remove-item"></i>
-            </div>
-            <div class="cart-item">
-                <img src="img/roti_bulat.jpg" alt="Parisian Delight Croissant">
-                <div class="item-detail">
-                    <h3>Vanilla Dream Pudding</h3>
-                    <div class="item-price">IDR 28.000</div>
-                </div>
-                <i data-feather="trash-2" class="remove-item"></i>
+            </template>
+            <h4 x-show="!$store.cart.items.length" style="margin-top: 1rem;">Cart is Empty</h4>
+            <h4 x-show="$store.cart.items.length">Total : <span x-text="rupiah($store.cart.total)"></span></h4>
+
+            <div class="form-container" x-show="$store.cart.items.length">
+                <form action="" id="checkoutForm">
+                    <h5>Customer Detail</h5>
+
+                    <label for="name">
+                        <span>Name</span>
+                        <input type="text" name="name" id="name">
+                    </label>
+
+                    <label for="email">
+                        <span>Email</span>
+                        <input type="email" name="email" id="email">
+                    </label>
+
+                    <label for="phone">
+                        <span>Phone</span>
+                        <input type="number" name="phone" id="phone">
+                    </label>
+
+                    <button class="checkout-button" type="submit" id="checkout-button"
+                    value="checkout">Checkout!</button>
+                </form>
             </div>
          </div>
         <!-- Shopping cart end -->
@@ -87,7 +107,7 @@
         <main class="content">
             <h1>Delight in every bite</h1>
             <p>HAMPERS | MILK PUDDING | CAKE | BREAD</p>
-            <a href="#" class="cta">Beli</a>
+            <a href="#menu" class="cta">Beli</a>
         </main>
      </section>
     <!-- hero end -->
@@ -113,22 +133,23 @@
     <h1>Menu</h1>
     <p>Milk pudding, cake, dan bread istimewa dengan rasa manis lembut untuk setiap momen berkesan.</p>
 
-    <div class="row">
-        <template x-for="(item, index) in items" x key="index">
-        <div class="menu-card">
-            <div class="product-icons">
-                <a href="#"><i data-feather="shopping-bag"></i></a>
-            </div>
-            <div class="product-image">
-                 <img :src="'img/' + item.img" :alt="item.name">
-            </div>
-            <div class="product-content">
-                <h3 x-text="item.name"></h3>
-                <div class="menu-card-price"x-text="item.price"></div>
-            </div>
-        </template>
-        </div>
+   <div class="row" x-init="$nextTick(() => feather.replace())">
+  <template x-for="(item, index) in items" :key="index">
+    <div class="menu-card">
+      <div class="product-icons">
+        <a href="#" @click.prevent="$store.cart.add(item)"><i data-feather="shopping-bag"></i></a>
+        <a href="#" class="item-detail-button"><i data-feather="eye"></i></a>
+      </div>
+      <div class="product-image">
+        <img :src="'img/' + item.img" :alt="item.name">
+      </div>
+      <div class="product-content">
+        <h3 x-text="item.name"></h3>
+        <div class="menu-card-price" x-text="rupiah(item.price)"></div>
+      </div>
     </div>
+  </template>
+</div>
 </section>
     <!-- Menu end -->
     
@@ -182,6 +203,23 @@
         </div>
      </footer>
     <!-- Footer end -->
+
+    <!-- Item Detail start -->
+     <div class="modal" id="item-detail-modal">
+        <div class="modal-container">
+            <a href="#" class="close-icon"><i data-feather="x"></i></a>
+            <div class="modal-content">
+                <img src="img/pudding.jpg" alt="Vanilla Dream Pudding">
+                <div class="product-content">
+                    <h3>Vanilla Dream Pudding</h3>
+                    <p>Nikmati kelembutan manis Vanilla Dream Pudding. Teksturnya yang lembut dan creamy membuatnya sempurna sebagai hidangan penutup maupun teman santai di setiap momen spesial.</p>
+                    <div class="product-price">Rp 25.000</div>
+                    <a href="#"><i data-feather="shopping-bag"></i><span>add to bag</span></a>
+                </div>
+            </div>
+        </div>
+     </div>
+    <!-- Item Detail end -->
     
     <!-- Feather Icons -->
     <script>
@@ -189,6 +227,7 @@
     </script>
 
     <!-- My Javascript -->
+     
     <script src="js/script.js"></script>
 </body>
 

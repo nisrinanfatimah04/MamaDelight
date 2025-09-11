@@ -40,3 +40,33 @@ document.addEventListener('click',function(e) {
        shoppingCart.classList.remove('active');
     }
 });
+
+//modal box
+document.addEventListener("DOMContentLoaded", () => {
+  const itemDetailModal = document.querySelector('#item-detail-modal');
+  const itemDetailButtons = document.querySelectorAll('.item-detail-button');
+  const closeIcon = document.querySelector('.modal .close-icon');
+
+  // buka modal
+  itemDetailButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      itemDetailModal.style.display = 'flex';
+    });
+  });
+
+  // tutup modal (X)
+  closeIcon.addEventListener('click', (e) => {
+    e.preventDefault();
+    itemDetailModal.style.display = 'none';
+  });
+
+  // tutup modal kalau klik di luar modal
+  window.addEventListener('click', (e) => {
+    if (e.target === itemDetailModal) {
+      itemDetailModal.style.display = 'none';
+    }
+  });
+});
+
+
